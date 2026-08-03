@@ -54,17 +54,24 @@ document.querySelectorAll('.faq-question').forEach(button => {
     });
 });
 
-// Smooth scroll for anchor links
+// Smooth scroll for in-page anchor links, but ignore placeholder "#"
 document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function (e) {
-        e.preventDefault();
-        const target = document.querySelector(this.getAttribute('href'));
-        if (target) {
-            target.scrollIntoView({
-                behavior: 'smooth',
-                block: 'start'
-            });
+        const href = this.getAttribute('href');
+        if (!href || href === '#') {
+            return;
         }
+
+        const target = document.querySelector(href);
+        if (!target) {
+            return;
+        }
+
+        e.preventDefault();
+        target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
     });
 });
 
@@ -88,7 +95,7 @@ if (!prefersReducedMotion) {
     }, observerOptions);
 
     // Observe elements for animation
-    document.querySelectorAll('.bullet, .use-case, .step, .who-card, .trust-item').forEach(el => {
+    document.querySelectorAll('.bullet, .use-case, .step, .who-card, .trust-item, .credibility-item, .comparison-box, .kpi-item').forEach(el => {
         el.style.opacity = '0';
         el.style.transform = 'translateY(20px)';
         el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
