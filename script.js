@@ -18,46 +18,6 @@ function trackVisit() {
     fetch(endpoint, { method: 'GET', mode: 'cors', cache: 'no-store' }).catch(() => {});
 }
 
-function initPremiumMotion() {
-    document.body.classList.add('is-ready');
-
-    const nav = document.querySelector('.nav');
-    const hero = document.querySelector('.hero');
-    const heroPanel = document.querySelector('.hero-panel');
-
-    const updateScrollState = () => {
-        const scrollY = window.scrollY || window.pageYOffset;
-
-        if (nav) {
-            nav.classList.toggle('is-scrolled', scrollY > 16);
-        }
-
-        document.documentElement.style.setProperty('--page-shift', `${Math.min(scrollY, 240)}px`);
-
-        if (hero && heroPanel) {
-            const rect = hero.getBoundingClientRect();
-            const offset = Math.max(Math.min(rect.top * -0.08, 18), -6);
-            document.documentElement.style.setProperty('--hero-panel-shift', `${offset.toFixed(2)}px`);
-        }
-    };
-
-    updateScrollState();
-    window.addEventListener('scroll', updateScrollState, { passive: true });
-
-    if (!window.matchMedia('(pointer: fine)').matches) {
-        return;
-    }
-
-    const updatePointerGlow = (event) => {
-        const x = (event.clientX / window.innerWidth) * 100;
-        const y = (event.clientY / window.innerHeight) * 100;
-        document.documentElement.style.setProperty('--pointer-x', `${x.toFixed(2)}%`);
-        document.documentElement.style.setProperty('--pointer-y', `${y.toFixed(2)}%`);
-    };
-
-    window.addEventListener('mousemove', updatePointerGlow, { passive: true });
-}
-
 // Initialize booking links
 function initBookingLinks() {
     const bookingButtons = document.querySelectorAll('[data-booking]');
@@ -121,23 +81,24 @@ const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)
 if (!prefersReducedMotion) {
     const observerOptions = {
         root: null,
-        rootMargin: '0px 0px -8% 0px',
+        rootMargin: '0px',
         threshold: 0.1
     };
 
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
-                entry.target.classList.add('is-visible');
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0)';
             }
         });
     }, observerOptions);
 
     // Observe elements for animation
-    document.querySelectorAll('.bullet, .use-case, .step, .who-card, .trust-item, .credibility-item, .comparison-box, .kpi-item').forEach((el, index) => {
-        const stagger = `${(index % 3) * 70}ms`;
-        el.style.setProperty('--reveal-delay', stagger);
-        el.classList.add('reveal-item');
+    document.querySelectorAll('.bullet, .use-case, .step, .who-card, .trust-item, .credibility-item, .comparison-box, .kpi-item').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
         observer.observe(el);
     });
 }
@@ -145,4 +106,3 @@ if (!prefersReducedMotion) {
 // Initialize tracking + booking links on page load
 trackVisit();
 initBookingLinks();
-initPremiumMotion();
