@@ -351,6 +351,12 @@ section {
     font-size: 0.95rem;
 }
 
+.hero-cta-note a,
+.cta-note a {
+    color: var(--color-accent);
+    font-weight: 700;
+}
+
 .hero-badge,
 .eyebrow,
 .hero-title,
@@ -891,10 +897,6 @@ body.is-ready .hero-panel {
     font-size: 0.96rem;
 }
 
-.cta-note a {
-    color: var(--color-accent);
-}
-
 .footer {
     padding: 42px 0 56px;
 }
@@ -910,6 +912,13 @@ body.is-ready .hero-panel {
     justify-content: space-between;
     gap: 20px;
     padding-top: 24px;
+}
+
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 6px;
 }
 
 .footer-brand p,
