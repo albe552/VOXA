@@ -7,15 +7,39 @@ const BOOKING_URL = 'https://cal.com/voxa/voxa-intro'; // Cal.com booking URL
 const FALLBACK_EMAIL = 'albert@voxa.dk';
 const FALLBACK_SUBJECT = 'Book opstarts-møde';
 
-// Lightweight traffic tracking (CountAPI)
+// First-party analytics events flow through the site's own API so Voxa can query
+// traffic and conversions without paying for a separate dashboard tool.
 const TRACKING_ENABLED = true;
-const TRACKING_NAMESPACE = 'voxa_dk';
+const ANALYTICS_ENDPOINT = '/api/analytics-collect';
 
-function trackVisit() {
+function sendAnalyticsEvent(eventName, extra = {}) {
     if (!TRACKING_ENABLED) return;
 
-    const endpoint = `https://api.countapi.xyz/hit/${TRACKING_NAMESPACE}/visits_total`;
-    fetch(endpoint, { method: 'GET', mode: 'cors', cache: 'no-store' }).catch(() => {});
+    const payload = JSON.stringify({
+        eventName,
+        path: window.location.pathname || '/',
+        referrer: document.referrer || '',
+        timestamp: new Date().toISOString(),
+        ...extra
+    });
+
+    if (navigator.sendBeacon) {
+        navigator.sendBeacon(ANALYTICS_ENDPOINT, new Blob([payload], { type: 'application/json' }));
+        return;
+    }
+
+    fetch(ANALYTICS_ENDPOINT, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: payload,
+        keepalive: true,
+        credentials: 'omit',
+        cache: 'no-store'
+    }).catch(() => {});
+}
+
+function trackVisit() {
+    sendAnalyticsEvent('pageview');
 }
 
 function initPremiumMotion() {
@@ -71,6 +95,28 @@ function initBookingLinks() {
             // Fallback to email
             btn.href = `mailto:${FALLBACK_EMAIL}?subject=${encodeURIComponent(FALLBACK_SUBJECT)}`;
         }
+    });
+}
+
+function initAnalyticsClickTracking() {
+    document.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => {
+            const href = link.getAttribute('href') || '';
+
+            if (href.includes(BOOKING_URL)) {
+                sendAnalyticsEvent('booking_click');
+                return;
+            }
+
+            if (href.startsWith('tel:')) {
+                sendAnalyticsEvent('phone_click');
+                return;
+            }
+
+            if (href.startsWith('mailto:')) {
+                sendAnalyticsEvent('email_click');
+            }
+        });
     });
 }
 
@@ -145,4 +191,5 @@ if (!prefersReducedMotion) {
 // Initialize tracking + booking links on page load
 trackVisit();
 initBookingLinks();
+initAnalyticsClickTracking();
 initPremiumMotion();

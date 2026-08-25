@@ -37,6 +37,22 @@ If you need to change it, update that line. All buttons with `data-booking` attr
 
 ---
 
+## 📈 Built-In Analytics
+
+The site now includes a lightweight first-party analytics layer aimed at internal use.
+
+- `POST /api/analytics-collect` receives pageviews and key click events
+- `GET /api/analytics-summary?days=14` returns a compact JSON summary
+- Tracked events:
+  - pageviews
+  - booking clicks
+  - phone clicks
+  - email clicks
+
+This uses Abacus as a free counter store, while Voxa owns the tracking logic and summary endpoint.
+
+---
+
 ## 🚀 Deployment Steps
 
 1. **Upload to hosting:** Copy all 3 files (index.html, styles.css, script.js) to your web root
