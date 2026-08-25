@@ -55,11 +55,12 @@ module.exports = async (req, res) => {
   try {
     const days = Math.min(Math.max(Number.parseInt(String(req.query?.days || "5"), 10) || 5, 1), 14);
     const includeBreakdowns = req.query?.includeBreakdowns === "1";
-    const [pageviews, bookings, jsErrors, resourceErrors] = await Promise.all([
+    const [pageviews, bookings, jsErrors, resourceErrors, slowPages] = await Promise.all([
       buildSeries("pageview", days),
       buildSeries("booking_click", days),
       buildSeries("js_error", days),
-      buildSeries("resource_error", days)
+      buildSeries("resource_error", days),
+      buildSeries("slow_page", days)
     ]);
 
     const totals = [];
@@ -82,7 +83,8 @@ module.exports = async (req, res) => {
         pageviews,
         bookings,
         jsErrors,
-        resourceErrors
+        resourceErrors,
+        slowPages
       },
       topPages,
       sources

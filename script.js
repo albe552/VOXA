@@ -165,6 +165,47 @@ function initErrorTracking() {
     });
 }
 
+function initPerformanceTracking() {
+    if (!('PerformanceObserver' in window)) {
+        return;
+    }
+
+    const sent = new Set();
+
+    const sendSlowPage = (metric, value) => {
+        const key = `${metric}:${value}`;
+        if (sent.has(key)) return;
+        sent.add(key);
+        sendAnalyticsEvent('slow_page', { metric, value: Math.round(value) });
+    };
+
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            const navigation = performance.getEntriesByType('navigation')[0];
+            if (!navigation) return;
+
+            const loadTime = navigation.loadEventEnd > 0 ? navigation.loadEventEnd : navigation.duration;
+            if (loadTime > 2500) {
+                sendSlowPage('page_load_ms', loadTime);
+            }
+        }, 0);
+    });
+
+    try {
+        const observer = new PerformanceObserver((list) => {
+            list.getEntries().forEach((entry) => {
+                if (entry.entryType === 'largest-contentful-paint' && entry.startTime > 2500) {
+                    sendSlowPage('lcp_ms', entry.startTime);
+                }
+            });
+        });
+
+        observer.observe({ type: 'largest-contentful-paint', buffered: true });
+    } catch (_error) {
+        // Ignore browsers without the needed entry type support.
+    }
+}
+
 // FAQ Accordion
 document.querySelectorAll('.faq-question').forEach(button => {
     button.addEventListener('click', () => {
@@ -238,4 +279,5 @@ trackVisit();
 initBookingLinks();
 initAnalyticsClickTracking();
 initErrorTracking();
+initPerformanceTracking();
 initPremiumMotion();

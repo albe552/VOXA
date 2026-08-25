@@ -43,11 +43,15 @@ The site now includes a lightweight first-party analytics layer aimed at interna
 
 - `POST /api/analytics-collect` receives pageviews and key click events
 - `GET /api/analytics-summary?days=14` returns a compact JSON summary
+- `GET /api/site-health` returns a compact operator-style health snapshot
 - Tracked events:
   - pageviews
   - booking clicks
   - phone clicks
   - email clicks
+  - JS errors
+  - resource errors
+  - slow page signals
 
 This uses Abacus as a free counter store, while Voxa owns the tracking logic and summary endpoint.
 

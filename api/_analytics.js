@@ -20,7 +20,7 @@ const KNOWN_PAGES = [
   "/frisor.html"
 ];
 
-const KNOWN_EVENTS = ["pageview", "booking_click", "phone_click", "email_click", "js_error", "resource_error"];
+const KNOWN_EVENTS = ["pageview", "booking_click", "phone_click", "email_click", "js_error", "resource_error", "slow_page"];
 const KNOWN_SOURCES = ["direct", "google", "linkedin", "facebook", "instagram", "x", "other"];
 
 function json(res, status, payload) {
