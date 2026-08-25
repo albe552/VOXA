@@ -129,12 +129,6 @@
             gap: 14px;
         }
 
-        .voice-demo-widget elevenlabs-convai {
-            display: block;
-            inline-size: 0;
-            block-size: 0;
-        }
-
         .voice-demo-placeholder,
         .voice-demo-callout {
             padding: 14px 16px;
@@ -338,7 +332,6 @@
                                 <strong>Voice-demo</strong>
                                 Tryk på knappen nederst til højre for at høre, hvordan AI'en tager telefonen for en frisørsalon.
                             </div>
-                            <elevenlabs-convai agent-id="agent_1501kncwgg2behp8h5g8k5vvf48j" variant="tiny" placement="bottom-right" dismissible="true" transcript="false" text-input="false"></elevenlabs-convai>
                         </div>
                         <p class="voice-demo-meta">Foretrækker du et rigtigt opkald? Ring i stedet på <a href="tel:+4592458176" class="voice-demo-phone">92 45 81 76</a>.</p>
                     </div>
@@ -494,6 +487,7 @@
         </div>
     </footer>
 
+    <elevenlabs-convai agent-id="agent_1501kncwgg2behp8h5g8k5vvf48j" variant="tiny" placement="bottom-right" dismissible="true" transcript="false" text-input="false"></elevenlabs-convai>
     <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
     <script src="script.js"></script>
 </body>
