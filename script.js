@@ -120,6 +120,51 @@ function initAnalyticsClickTracking() {
     });
 }
 
+function initErrorTracking() {
+    let hasSentJsError = false;
+    let hasSentResourceError = false;
+
+    window.addEventListener('error', (event) => {
+        const target = event.target;
+        const isResourceError = target && target !== window && (target.src || target.href);
+
+        if (isResourceError) {
+            if (hasSentResourceError) return;
+            hasSentResourceError = true;
+            sendAnalyticsEvent('resource_error', {
+                targetTag: target.tagName || '',
+                targetUrl: target.src || target.href || ''
+            });
+            return;
+        }
+
+        if (hasSentJsError) return;
+        hasSentJsError = true;
+        sendAnalyticsEvent('js_error', {
+            message: event.message || 'Unknown script error',
+            sourceFile: event.filename || '',
+            line: event.lineno || 0,
+            column: event.colno || 0
+        });
+    }, true);
+
+    window.addEventListener('unhandledrejection', (event) => {
+        if (hasSentJsError) return;
+        hasSentJsError = true;
+        const reason = event.reason;
+        const message = typeof reason === 'string'
+            ? reason
+            : reason && reason.message
+                ? reason.message
+                : 'Unhandled promise rejection';
+
+        sendAnalyticsEvent('js_error', {
+            message,
+            sourceFile: 'unhandledrejection'
+        });
+    });
+}
+
 // FAQ Accordion
 document.querySelectorAll('.faq-question').forEach(button => {
     button.addEventListener('click', () => {
@@ -192,4 +237,5 @@ if (!prefersReducedMotion) {
 trackVisit();
 initBookingLinks();
 initAnalyticsClickTracking();
+initErrorTracking();
 initPremiumMotion();
