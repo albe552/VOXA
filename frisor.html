@@ -89,6 +89,67 @@
             font-size: 0.96rem;
         }
 
+        .voice-demo {
+            display: grid;
+            gap: 16px;
+            width: 100%;
+            padding: 22px 24px;
+            border-radius: var(--radius-md);
+            border: 1px solid rgba(31, 59, 52, 0.14);
+            background: linear-gradient(135deg, rgba(217, 226, 219, 0.9), rgba(255, 252, 247, 0.95));
+            box-shadow: 0 18px 42px rgba(31, 59, 52, 0.08);
+        }
+
+        .voice-demo--compact {
+            max-width: 34rem;
+        }
+
+        .voice-demo--section {
+            max-width: 32rem;
+            justify-self: end;
+        }
+
+        .voice-demo-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: var(--color-ink);
+        }
+
+        .voice-demo-help,
+        .voice-demo-meta,
+        .voice-demo-placeholder {
+            font-size: 0.95rem;
+            color: var(--color-muted);
+        }
+
+        .voice-demo-widget {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .voice-demo-widget elevenlabs-convai {
+            display: block;
+        }
+
+        .voice-demo-placeholder {
+            padding: 14px 16px;
+            border-radius: 18px;
+            border: 1px dashed rgba(31, 59, 52, 0.28);
+            background: rgba(255, 255, 255, 0.66);
+        }
+
+        .voice-demo-phone {
+            font-weight: 700;
+            color: var(--color-accent);
+            text-decoration: none;
+        }
+
+        .voice-demo-phone:hover {
+            text-decoration: underline;
+        }
+
         .landing-proof {
             padding: 32px;
             background: linear-gradient(180deg, rgba(255, 252, 247, 0.88), rgba(239, 233, 222, 0.94));
@@ -195,6 +256,11 @@
                 grid-template-columns: 1fr;
             }
 
+            .voice-demo--section {
+                justify-self: stretch;
+                max-width: none;
+            }
+
             .landing-nav-shell {
                 align-items: flex-start;
                 flex-direction: column;
@@ -243,9 +309,9 @@
                     <h1 id="hero-title">Gå aldrig glip af en booking igen - AI'en tager telefonen, når du klipper.</h1>
                     <p class="landing-lead">Når telefonen ringer midt i en behandling, er det ofte en ny kunde der vil booke tid. Voxas AI-receptionist svarer med det samme, booker direkte i kalenderen og sender SMS-bekræftelse, så du ikke mister omsætning, fordi du står med hænderne i håret.</p>
                     <div class="landing-cta-group">
-                        <a href="tel:+4592458176" class="btn btn-primary btn-lg">Prøv AI-receptionisten</a>
                         <a href="https://cal.com/voxa/voxa-intro" class="btn btn-secondary btn-lg" data-booking target="_blank" rel="noopener noreferrer">Book demo</a>
                     </div>
+                    <div data-voice-demo data-voice-demo-variant="compact"></div>
                     <p class="landing-cta-note">Perfekt til søgninger som "telefonpasning frisør", "gå glip af opkald" og "book tider automatisk".</p>
                 </div>
 
@@ -357,12 +423,9 @@
                     <div class="receptionist-demo-copy">
                         <p class="section-kicker">Prøv det selv</p>
                         <h2 id="receptionist-demo-title">Prøv AI-receptionisten</h2>
-                        <p>Tryk på knappen og start den samme receptionist-demo, som allerede ligger på Voxas forside. Den åbner som et opkald til demo-nummeret.</p>
+                        <p>Tal med den samme AI-receptionist direkte i browseren. Ingen opkald, ingen app, bare mikrofon-adgang og live svar med det samme.</p>
                     </div>
-                    <div class="receptionist-demo-actions">
-                        <a href="tel:+4592458176" class="btn btn-primary btn-lg">Prøv AI-receptionisten</a>
-                        <p class="receptionist-demo-note">Mobilvenligt: knappen åbner telefonen direkte. Du kan også gemme nummeret 92 45 81 76.</p>
-                    </div>
+                    <div class="receptionist-demo-actions" data-voice-demo data-voice-demo-variant="section"></div>
                 </div>
                 <div class="cta-content">
                     <p class="section-kicker">Næste skridt</p>
@@ -392,6 +455,45 @@
         </div>
     </footer>
 
+    <script>
+        const AGENT_ID = "PASTE_ELEVENLABS_AGENT_ID_HERE";
+        const FALLBACK_PHONE_HREF = "tel:+4592458176";
+        const FALLBACK_PHONE_LABEL = "92 45 81 76";
+        const ELEVENLABS_PLACEHOLDER = "PASTE_ELEVENLABS_AGENT_ID_HERE";
+
+        function renderVoiceDemo(target) {
+            const variant = target.dataset.voiceDemoVariant || "compact";
+            const isConfigured = AGENT_ID && AGENT_ID !== ELEVENLABS_PLACEHOLDER;
+            const title = variant === "section"
+                ? "Tal med AI-receptionisten direkte her"
+                : "Prøv AI-receptionisten direkte i browseren";
+            const placeholderText = "Browser-demoen bliver aktiv, så snart ElevenLabs-agent-id'et er indsat i AGENT_ID-konstanten nederst i frisor.html.";
+
+            target.innerHTML = `
+                <div class="voice-demo voice-demo--${variant}">
+                    <div>
+                        <p class="voice-demo-title">${title}</p>
+                        <p class="voice-demo-help">Tryk og tal med vores AI-receptionist direkte her — den svarer med det samme.</p>
+                    </div>
+                    <div class="voice-demo-widget">
+                        ${isConfigured ? `<elevenlabs-convai agent-id="${AGENT_ID}"></elevenlabs-convai>` : `<p class="voice-demo-placeholder">${placeholderText}</p>`}
+                    </div>
+                    <p class="voice-demo-meta">Foretrækker du et rigtigt opkald? Ring i stedet på <a href="${FALLBACK_PHONE_HREF}" class="voice-demo-phone">${FALLBACK_PHONE_LABEL}</a>.</p>
+                </div>
+            `;
+        }
+
+        const voiceDemoTargets = document.querySelectorAll("[data-voice-demo]");
+        voiceDemoTargets.forEach(renderVoiceDemo);
+
+        if (AGENT_ID && AGENT_ID !== ELEVENLABS_PLACEHOLDER) {
+            const script = document.createElement("script");
+            script.src = "https://unpkg.com/@elevenlabs/convai-widget-embed";
+            script.async = true;
+            script.type = "text/javascript";
+            document.body.appendChild(script);
+        }
+    </script>
     <script src="script.js"></script>
 </body>
 </html>
