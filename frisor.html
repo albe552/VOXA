@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI-receptionist til frisører | Gå aldrig glip af en booking igen | Voxa</title>
+    <meta name="description" content="Telefonpasning til frisører og frisørsaloner. Voxas AI-receptionist svarer 24/7, booker tider automatisk, sender SMS-bekræftelse og håndterer aflysninger.">
+    <link rel="canonical" href="https://voxa.dk/frisor.html">
+    <meta name="robots" content="index, follow">
+    <meta name="author" content="Voxa">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://voxa.dk/frisor.html">
+    <meta property="og:title" content="AI-receptionist til frisører | Voxa">
+    <meta property="og:description" content="Gå aldrig glip af en booking igen. AI'en tager telefonen, mens du klipper.">
+    <meta property="og:locale" content="da_DK">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%23141614'/><path d='M38.6 13 20 36.2h10.6L25.4 51 44 27.8H33.3L38.6 13Z' fill='%23f4f0e8'/></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .landing-nav {
+            padding: 22px 0 0;
+        }
+
+        .landing-nav-shell {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 18px;
+            padding: 18px 22px;
+            border: 1px solid var(--color-line);
+            border-radius: var(--radius-md);
+            background: rgba(255, 252, 247, 0.82);
+            backdrop-filter: blur(16px);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .landing-nav-shell p {
+            font-size: 0.95rem;
+        }
+
+        .landing-hero {
+            padding: 54px 0 28px;
+        }
+
+        .landing-hero-shell {
+            display: grid;
+            grid-template-columns: minmax(0, 1.1fr) minmax(300px, 0.9fr);
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        .landing-hero-copy,
+        .landing-proof,
+        .landing-strip,
+        .landing-card {
+            border-radius: var(--radius-lg);
+        }
+
+        .landing-hero-copy {
+            padding: 38px;
+        }
+
+        .landing-hero-copy h1 {
+            font-size: clamp(2.9rem, 7vw, 5.5rem);
+            max-width: 12ch;
+            margin-top: 12px;
+        }
+
+        .landing-lead {
+            max-width: 58ch;
+            margin-top: 18px;
+            font-size: 1.08rem;
+        }
+
+        .landing-cta-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-top: 26px;
+        }
+
+        .landing-cta-note {
+            margin-top: 14px;
+            font-size: 0.96rem;
+        }
+
+        .landing-proof {
+            padding: 32px;
+            background: linear-gradient(180deg, rgba(255, 252, 247, 0.88), rgba(239, 233, 222, 0.94));
+            border: 1px solid var(--color-line);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .landing-proof-list,
+        .landing-list,
+        .landing-mini-list {
+            list-style: none;
+        }
+
+        .landing-proof-list li,
+        .landing-list li,
+        .landing-mini-list li {
+            position: relative;
+            padding-left: 18px;
+            color: var(--color-muted);
+        }
+
+        .landing-proof-list li::before,
+        .landing-list li::before,
+        .landing-mini-list li::before {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 0.7em;
+            width: 7px;
+            height: 7px;
+            border-radius: 999px;
+            background: var(--color-highlight);
+        }
+
+        .landing-proof-list {
+            display: grid;
+            gap: 14px;
+            margin-top: 18px;
+        }
+
+        .landing-proof-callout {
+            margin-top: 22px;
+            padding-top: 22px;
+            border-top: 1px solid var(--color-line);
+        }
+
+        .landing-section {
+            padding: 28px 0;
+        }
+
+        .landing-strip {
+            padding: 28px;
+            border: 1px solid var(--color-line);
+            background: rgba(255, 252, 247, 0.76);
+        }
+
+        .landing-strip-grid,
+        .landing-grid {
+            display: grid;
+            gap: 18px;
+        }
+
+        .landing-strip-grid {
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+
+        .landing-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+
+        .landing-card {
+            padding: 28px;
+        }
+
+        .landing-card h3 {
+            margin-bottom: 10px;
+        }
+
+        .landing-card p + .landing-mini-list,
+        .landing-list {
+            margin-top: 14px;
+        }
+
+        .landing-mini-list,
+        .landing-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .landing-section .section-heading {
+            margin-bottom: 34px;
+        }
+
+        .landing-bottom-copy {
+            text-align: center;
+            max-width: 42rem;
+            margin: 0 auto 22px;
+        }
+
+        @media (max-width: 900px) {
+            .landing-hero-shell,
+            .landing-strip-grid,
+            .landing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .landing-nav-shell {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .landing-hero {
+                padding-top: 34px;
+            }
+
+            .landing-hero-copy,
+            .landing-proof,
+            .landing-strip,
+            .landing-card,
+            .landing-nav-shell {
+                padding: 24px;
+            }
+
+            .landing-cta-group .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Gå til indhold</a>
+
+    <header class="landing-nav">
+        <div class="container">
+            <div class="landing-nav-shell">
+                <div>
+                    <a href="/" class="logo">Voxa</a>
+                    <p>AI-receptionist til frisører og frisørsaloner</p>
+                </div>
+                <a href="https://cal.com/voxa/voxa-intro" class="btn btn-primary" data-booking target="_blank" rel="noopener noreferrer">Book demo</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <section class="landing-hero" aria-labelledby="hero-title">
+            <div class="container landing-hero-shell">
+                <div class="landing-hero-copy surface-card">
+                    <p class="section-kicker">Telefonpasning frisør</p>
+                    <h1 id="hero-title">Gå aldrig glip af en booking igen - AI'en tager telefonen, når du klipper.</h1>
+                    <p class="landing-lead">Når telefonen ringer midt i en behandling, er det ofte en ny kunde der vil booke tid. Voxas AI-receptionist svarer med det samme, booker direkte i kalenderen og sender SMS-bekræftelse, så du ikke mister omsætning, fordi du står med hænderne i håret.</p>
+                    <div class="landing-cta-group">
+                        <a href="tel:+4592458176" class="btn btn-primary btn-lg">Prøv AI-receptionisten</a>
+                        <a href="https://cal.com/voxa/voxa-intro" class="btn btn-secondary btn-lg" data-booking target="_blank" rel="noopener noreferrer">Book demo</a>
+                    </div>
+                    <p class="landing-cta-note">Perfekt til søgninger som "telefonpasning frisør", "gå glip af opkald" og "book tider automatisk".</p>
+                </div>
+
+                <aside class="landing-proof" aria-label="Typiske udfordringer i salonen">
+                    <p class="section-kicker">Det her koster bookinger</p>
+                    <h2>Telefonen stopper ikke, bare fordi du har en kunde i stolen.</h2>
+                    <ul class="landing-proof-list">
+                        <li>Opkald går tabt, fordi du ikke kan afbryde en klipning eller farvebehandling.</li>
+                        <li>Aftenopkald og weekendhenvendelser ender hos konkurrenten, hvis ingen tager den.</li>
+                        <li>Kunder vil bare vide ledige tider nu, ikke vente på et opkald tilbage.</li>
+                        <li>No-shows og sene afbud skaber huller i kalenderen og uro i dagen.</li>
+                    </ul>
+                    <div class="landing-proof-callout">
+                        <p>Målet er enkelt: flere bookinger ind, mindre afbrydelse i salonen.</p>
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <section class="landing-section">
+            <div class="container">
+                <div class="landing-strip surface-card">
+                    <div class="landing-strip-grid">
+                        <div>
+                            <p class="section-kicker">24/7</p>
+                            <p>AI'en svarer også uden for åbningstid.</p>
+                        </div>
+                        <div>
+                            <p class="section-kicker">Direkte booking</p>
+                            <p>Tider lægges i kalenderen med det samme.</p>
+                        </div>
+                        <div>
+                            <p class="section-kicker">SMS-flow</p>
+                            <p>Bekræftelser og påmindelser sendes automatisk.</p>
+                        </div>
+                        <div>
+                            <p class="section-kicker">Ombooking</p>
+                            <p>Aflysninger og nye tider håndteres uden frem og tilbage.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="landing-section" aria-labelledby="solution-title">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-kicker">Sådan hjælper det i praksis</p>
+                    <h2 id="solution-title">Bygget til en travl frisørhverdag</h2>
+                    <p class="section-lead">Kort fortalt: AI'en tager telefonen, finder den rigtige tid og holder kunden varm, uden at du skal stoppe arbejdet ved stolen.</p>
+                </div>
+                <div class="landing-grid">
+                    <article class="landing-card surface-card">
+                        <h3>Svarer med det samme</h3>
+                        <p>Kunder mødes af en professionel receptioniststemme i stedet for en ubesvaret telefon.</p>
+                        <ul class="landing-mini-list">
+                            <li>Kan tage nye bookinger, mens du klipper.</li>
+                            <li>Kan svare på simple spørgsmål om tider og åbningstider.</li>
+                        </ul>
+                    </article>
+                    <article class="landing-card surface-card">
+                        <h3>Booker tider automatisk</h3>
+                        <p>AI'en finder ledige tider og opretter bookingen direkte i kalenderen.</p>
+                        <ul class="landing-mini-list">
+                            <li>Mindre ping-pong mellem opkald, DM og sms.</li>
+                            <li>Hurtigere fra interesse til faktisk booking.</li>
+                        </ul>
+                    </article>
+                    <article class="landing-card surface-card">
+                        <h3>Sender SMS-bekræftelser</h3>
+                        <p>Kunden får en klar bekræftelse og påmindelse, så risikoen for no-shows falder.</p>
+                        <ul class="landing-mini-list">
+                            <li>Bekræftelse lige efter samtalen.</li>
+                            <li>Påmindelser der holder kalenderen stram.</li>
+                        </ul>
+                    </article>
+                    <article class="landing-card surface-card">
+                        <h3>Håndterer aflysninger og ombookinger</h3>
+                        <p>Når dagen allerede er pakket, er det guld værd at flytte tider uden ekstra telefonleg.</p>
+                        <ul class="landing-mini-list">
+                            <li>Frigør tid i receptionen.</li>
+                            <li>Gør det lettere at fylde afbudshuller hurtigt.</li>
+                        </ul>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="landing-section" aria-labelledby="fit-title">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="section-kicker">For hvem</p>
+                    <h2 id="fit-title">Godt fit til salonen, hvis du kender mindst en af de her situationer</h2>
+                </div>
+                <div class="landing-card surface-card landing-bottom-copy">
+                    <ul class="landing-list">
+                        <li>Du ser ofte ubesvarede opkald, når du endelig får et minut til at kigge på telefonen.</li>
+                        <li>Du eller teamet bruger for meget tid på at ringe tilbage for at booke eller flytte tider.</li>
+                        <li>Du mister bookinger uden for åbningstid.</li>
+                        <li>Du vil have en mere stabil kalender med færre no-shows og mindre administration.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="final-cta" aria-labelledby="cta-title">
+            <div class="container">
+                <div class="receptionist-demo surface-card" aria-labelledby="receptionist-demo-title">
+                    <div class="receptionist-demo-copy">
+                        <p class="section-kicker">Prøv det selv</p>
+                        <h2 id="receptionist-demo-title">Prøv AI-receptionisten</h2>
+                        <p>Tryk på knappen og start den samme receptionist-demo, som allerede ligger på Voxas forside. Den åbner som et opkald til demo-nummeret.</p>
+                    </div>
+                    <div class="receptionist-demo-actions">
+                        <a href="tel:+4592458176" class="btn btn-primary btn-lg">Prøv AI-receptionisten</a>
+                        <p class="receptionist-demo-note">Mobilvenligt: knappen åbner telefonen direkte. Du kan også gemme nummeret 92 45 81 76.</p>
+                    </div>
+                </div>
+                <div class="cta-content">
+                    <p class="section-kicker">Næste skridt</p>
+                    <h2 id="cta-title">Vil du se, hvordan det kan passe ind i netop din salon?</h2>
+                    <p>Book en kort demo, så viser vi hvordan AI'en kan tage opkald, booke tider automatisk og mindske huller i kalenderen.</p>
+                    <a href="https://cal.com/voxa/voxa-intro" class="btn btn-primary btn-lg" data-booking target="_blank" rel="noopener noreferrer">Book demo</a>
+                    <p class="cta-note">Eller skriv til <a href="mailto:albert@voxa.dk">albert@voxa.dk</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <span class="logo">Voxa</span>
+                    <p>AI-receptionister og AI-teams til danske virksomheder.</p>
+                </div>
+                <div class="footer-contact">
+                    <a href="mailto:albert@voxa.dk">albert@voxa.dk</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 Voxa. Alle rettigheder forbeholdes.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
