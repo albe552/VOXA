@@ -62,7 +62,7 @@
         }
 
         .landing-hero-copy {
-            padding: 38px;
+            padding: 38px 38px 156px;
         }
 
         .landing-hero-copy h1 {
@@ -117,27 +117,36 @@
 
         .voice-demo-help,
         .voice-demo-meta,
-        .voice-demo-placeholder {
+        .voice-demo-placeholder,
+        .voice-demo-callout {
             font-size: 0.95rem;
             color: var(--color-muted);
         }
 
         .voice-demo-widget {
             display: flex;
-            flex-wrap: wrap;
-            align-items: center;
+            align-items: stretch;
             gap: 14px;
         }
 
         .voice-demo-widget elevenlabs-convai {
             display: block;
+            inline-size: 0;
+            block-size: 0;
         }
 
-        .voice-demo-placeholder {
+        .voice-demo-placeholder,
+        .voice-demo-callout {
             padding: 14px 16px;
             border-radius: 18px;
             border: 1px dashed rgba(31, 59, 52, 0.28);
             background: rgba(255, 255, 255, 0.66);
+        }
+
+        .voice-demo-callout strong {
+            display: block;
+            margin-bottom: 4px;
+            color: var(--color-ink);
         }
 
         .voice-demo-phone {
@@ -256,6 +265,10 @@
                 grid-template-columns: 1fr;
             }
 
+            .landing-hero-copy {
+                padding-bottom: 172px;
+            }
+
             .voice-demo--section {
                 justify-self: stretch;
                 max-width: none;
@@ -278,6 +291,10 @@
             .landing-card,
             .landing-nav-shell {
                 padding: 24px;
+            }
+
+            .landing-hero-copy {
+                padding-bottom: 180px;
             }
 
             .landing-cta-group .btn {
@@ -314,10 +331,14 @@
                     <div class="voice-demo voice-demo--compact">
                         <div>
                             <p class="voice-demo-title">Prøv AI-receptionisten direkte i browseren</p>
-                            <p class="voice-demo-help">Tryk og tal med vores AI-receptionist direkte her — den svarer med det samme.</p>
+                            <p class="voice-demo-help">Brug den lille voice-demo nederst til højre for at starte et kort opkald med AI-receptionisten. Den åbner diskret, så siden forbliver ryddelig.</p>
                         </div>
                         <div class="voice-demo-widget">
-                            <elevenlabs-convai agent-id="agent_1501kncwgg2behp8h5g8k5vvf48j"></elevenlabs-convai>
+                            <div class="voice-demo-callout">
+                                <strong>Voice-demo</strong>
+                                Tryk på knappen nederst til højre for at høre, hvordan AI'en tager telefonen for en frisørsalon.
+                            </div>
+                            <elevenlabs-convai agent-id="agent_1501kncwgg2behp8h5g8k5vvf48j" variant="tiny" placement="bottom-right" dismissible="true" transcript="false" text-input="false"></elevenlabs-convai>
                         </div>
                         <p class="voice-demo-meta">Foretrækker du et rigtigt opkald? Ring i stedet på <a href="tel:+4592458176" class="voice-demo-phone">92 45 81 76</a>.</p>
                     </div>
@@ -437,12 +458,10 @@
                     <div class="receptionist-demo-actions">
                         <div class="voice-demo voice-demo--section">
                             <div>
-                                <p class="voice-demo-title">Tal med AI-receptionisten direkte her</p>
-                                <p class="voice-demo-help">Tryk og tal med vores AI-receptionist direkte her — den svarer med det samme.</p>
+                                <p class="voice-demo-title">Start demoen fra knappen nederst til højre</p>
+                                <p class="voice-demo-help">Voice-demoen ligger som en lille, fast knap i hjørnet, så indholdet ikke bliver dækket undervejs.</p>
                             </div>
-                            <div class="voice-demo-widget">
-                                <elevenlabs-convai agent-id="agent_1501kncwgg2behp8h5g8k5vvf48j"></elevenlabs-convai>
-                            </div>
+                            <p class="voice-demo-placeholder">Brug knappen nederst til højre for at tale med AI-receptionisten direkte i browseren.</p>
                             <p class="voice-demo-meta">Foretrækker du et rigtigt opkald? Ring i stedet på <a href="tel:+4592458176" class="voice-demo-phone">92 45 81 76</a>.</p>
                         </div>
                     </div>
