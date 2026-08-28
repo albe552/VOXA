@@ -68,7 +68,7 @@
                     <p class="hero-subtitle">Voxa designer AI-medarbejdere der arbejder 24/7 i jeres systemer, følger jeres processer og tager opgaver fra start til slut. Mere kapacitet, mindre koordinering, og en løsning der føles som en del af virksomheden.</p>
                     <div class="hero-cta">
                         <a href="https://cal.com/voxa/voxa-intro" class="btn btn-primary btn-lg" data-booking target="_blank" rel="noopener noreferrer">Book en uforpligtende intro</a>
-                        <a href="#positioning" class="btn btn-secondary btn-lg">Se hvordan det virker</a>
+                        <a href="#live-demo" class="btn btn-secondary btn-lg">Prøv live-demoen</a>
                     </div>
                     <p class="hero-cta-note">30 minutter. Ingen binding. Dansk support fra start.</p>
                 </div>
@@ -438,15 +438,27 @@
 
         <section class="final-cta" id="book-moede" aria-labelledby="cta-title">
             <div class="container">
-                <div class="receptionist-demo surface-card" aria-labelledby="receptionist-demo-title">
+                <div class="receptionist-demo surface-card" id="live-demo" aria-labelledby="receptionist-demo-title">
                     <div class="receptionist-demo-copy">
                         <p class="section-kicker">Prøv det selv</p>
                         <h2 id="receptionist-demo-title">Prøv AI receptionisten</h2>
-                        <p>Ring direkte og oplev hvordan Voxas AI receptionist kan tage imod opkald, svare på spørgsmål og hjælpe med booking.</p>
+                        <p>Tal med den samme AI receptionist direkte i browseren. Ingen app, ingen ventetid, bare mikrofon-adgang og et rigtigt eksempel på hvordan Voxa kan tage imod henvendelser og hjælpe videre.</p>
                     </div>
                     <div class="receptionist-demo-actions">
-                        <a href="tel:+4592458176" class="btn btn-primary btn-lg">Ring til 92 45 81 76</a>
-                        <p class="receptionist-demo-note">Åbn opkald direkte fra mobilen eller gem nummeret til senere.</p>
+                        <div class="browser-demo-callout">
+                            <div class="browser-demo-top">
+                                <p class="browser-demo-label">Live browser-demo</p>
+                                <span class="browser-demo-status">Klar nu</span>
+                            </div>
+                            <h3>Start fra knappen nederst til højre</h3>
+                            <p class="browser-demo-text">Demoen ligger som en lille fast knap i hjørnet, så du kan prøve oplevelsen uden at miste overblikket på siden.</p>
+                            <ol class="browser-demo-steps">
+                                <li>Tryk på demo-knappen nederst til højre</li>
+                                <li>Giv mikrofon-adgang</li>
+                                <li>Tal med AI receptionisten live</li>
+                            </ol>
+                            <p class="browser-demo-note">Foretrækker du et rigtigt opkald? Ring i stedet på <a href="tel:+4592458176" class="browser-demo-phone">92 45 81 76</a>.</p>
+                        </div>
                     </div>
                 </div>
                 <div class="cta-content">
@@ -477,6 +489,8 @@
         </div>
     </footer>
 
+    <elevenlabs-convai agent-id="agent_1501kncwgg2behp8h5g8k5vvf48j" variant="tiny" placement="bottom-right" dismissible="true" transcript="false" text-input="false"></elevenlabs-convai>
+    <script src="https://unpkg.com/@elevenlabs/convai-widget-embed" async type="text/javascript"></script>
     <script src="script.js"></script>
 </body>
 </html>
